@@ -1,0 +1,6 @@
+{
+  "name": "TaniTera — Matchmaking Agrikultur Berbasis Agen AI",
+  "description": "Platform matchmaking dan negosiasi komoditas agrikultur berbasis Agen AI otonom dengan kalkulasi rute darat, pembagian biaya BBM 50:50, Dual Rate Card transparan, persetujuan Human-in-the-Loop, dan sistem reputasi kualitas panen.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
