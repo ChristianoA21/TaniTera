@@ -16,11 +16,16 @@ import {
 import { CollectorDemand, FarmerOffer, FuelConfig, QualityReview, Transaction } from './types';
 
 const sampleFuelConfig: FuelConfig = {
-  fuelType: 'Dexlite / Solar Logistik',
+  fuelType: 'Dexlite',
+  pertaminaProduct: 'Dexlite',
+  sourceMode: 'pertamina_auto',
+  region: 'Jawa Barat',
   pricePerLiterIdr: 13500,
   consumptionKmPerLiter: 8.5,
   vehicleClass: 'Truk Ringan / Pikap Bak Terbuka',
-  updatedAt: '2026-12-16T00:00:00.000Z',
+  lastSyncedAt: '2026-12-26T00:00:00.000Z',
+  syncStatusMessage: 'Tersinkron ke referensi resmi Pertamina Jawa Barat.',
+  updatedAt: '2026-12-26T00:00:00.000Z',
 };
 
 const sampleOffer: FarmerOffer = {
@@ -40,13 +45,13 @@ const sampleOffer: FarmerOffer = {
 
 const sampleDemand: CollectorDemand = {
   id: 'demand-1',
-  collectorId: 'collector-kramatjati',
-  collectorName: 'PT Sentra Pangan Kramat Jati',
+  collectorId: 'collector-cibitung',
+  collectorName: 'UD Sumber Hasil Cibitung',
   commodity: 'Cabai Merah',
   initialNeededKg: 1000,
   remainingNeededKg: 1000,
   maxPricePerKg: 36500,
-  location: { lat: -6.2889, lng: 106.8662, label: 'Pasar Induk Kramat Jati, Jakarta Timur' },
+  location: { lat: -6.2636, lng: 107.0908, label: 'Pasar Induk Cibitung, Bekasi' },
   minGrade: 'Grade A',
   status: 'ACTIVE',
   createdAt: '2026-12-16T01:05:00.000Z',

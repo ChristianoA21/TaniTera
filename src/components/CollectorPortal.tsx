@@ -1,9 +1,9 @@
 import { FormEvent, useState } from 'react';
-import { AlertTriangle, Plus } from 'lucide-react';
+import { AlertTriangle, ArrowRight, MapPin, Plus } from 'lucide-react';
 import {
-  AppDatabaseState,
   CommodityType,
   COMMODITIES,
+  PublicDatabaseState,
   QUALITY_GRADES,
   QualityGrade,
   WAREHOUSE_LOCATION_PRESETS,
@@ -15,11 +15,11 @@ import {
   validateCollectorDemandInput,
 } from '../domain/matchmaking';
 import { LocationPickerMap } from './AgriMap';
-import { DualRateCardView } from './DualRateCardView';
 
 interface CollectorPortalProps {
-  state: AppDatabaseState;
-  busyTxId: string | null;
+  state: PublicDatabaseState;
+  defaultCollectorName?: string;
+  readOnly?: boolean;
   onCreateDemand: (payload: {
     collectorId?: string;
     collectorName: string;
@@ -31,29 +31,17 @@ interface CollectorPortalProps {
     lng: number;
     locationLabel: string;
   }) => Promise<void>;
-  onDecision: (txId: string, actor: 'farmer' | 'collector', decision: 'approve' | 'reject') => Promise<void>;
-  onAdvanceStatus: (txId: string, status: 'IN_TRANSIT' | 'DELIVERED') => Promise<void>;
-  onSubmitReview: (
-    txId: string,
-    payload: {
-      rating: number;
-      freshnessNote: string;
-      gradeComplianceNote: string;
-      weightShrinkagePercent: number;
-      conditionNotes: string;
-    }
-  ) => Promise<void>;
+  onOpenTransactions: () => void;
 }
 
 export function CollectorPortal({
   state,
-  busyTxId,
+  defaultCollectorName = '',
+  readOnly = false,
   onCreateDemand,
-  onDecision,
-  onAdvanceStatus,
-  onSubmitReview,
+  onOpenTransactions,
 }: CollectorPortalProps) {
-  const [collectorName, setCollectorName] = useState('');
+  const [collectorName, setCollectorName] = useState(defaultCollectorName);
   const [commodity, setCommodity] = useState<CommodityType>('Cabai Merah');
   const [neededKg, setNeededKg] = useState('800');
   const [maxPricePerKg, setMaxPricePerKg] = useState('37000');
@@ -63,12 +51,12 @@ export function CollectorPortal({
     lat: WAREHOUSE_LOCATION_PRESETS[0].lat,
     lng: WAREHOUSE_LOCATION_PRESETS[0].lng,
   });
+  const [showMap, setShowMap] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [serverError, setServerError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
-  // Check if typed collector currently has any unreviewed DELIVERED transactions (FR-5.3)
   const matchedExistingCollector = state.demands.find(
     (d) => d.collectorName.toLowerCase() === collectorName.trim().toLowerCase()
   );
@@ -104,7 +92,7 @@ export function CollectorPortal({
       await onCreateDemand(payload);
       setCollectorName('');
       setSuccessMsg(
-        `Permintaan ${payload.commodity} (${formatNumber(payload.neededKg, 0)} kg) berhasil disimpan ke database aktif.`
+        `Permintaan ${payload.commodity} (${formatNumber(payload.neededKg, 0)} kg) berhasil dicatat.`
       );
     } catch (err) {
       setServerError(err instanceof Error ? err.message : 'Gagal membuat permintaan pengepul.');
@@ -114,65 +102,68 @@ export function CollectorPortal({
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4">
       {allUnreviewedDelivered.length > 0 && (
-        <div className="bg-amber-50 border border-amber-300 rounded-lg p-4 flex items-start gap-3 text-xs text-amber-950">
-          <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
-          <div>
-            <p className="font-semibold">
-              Gerbang Wajib Review Kualitas Aktif ({allUnreviewedDelivered.length} pengiriman menunggu ulasan)
-            </p>
-            <p className="mt-0.5 text-amber-900">
-              Sesuai kebijakan kualitas 100% (FR-5.3), pengepul berikut wajib menyelesaikan formulir Review Kualitas di bawah sebelum dapat membuat permintaan baru:{' '}
-              <strong>
-                {Array.from(new Set(allUnreviewedDelivered.map((t) => t.collectorName))).join(', ')}
-              </strong>
-              .
+        <div className="bg-amber-50 border border-amber-300 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-amber-950">
+          <div className="flex items-start gap-2.5">
+            <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
+            <p>
+              <strong>{allUnreviewedDelivered.length} pengiriman menunggu ulasan</strong> dari{' '}
+              {Array.from(new Set(allUnreviewedDelivered.map((t) => t.collectorName))).join(', ')}{' '}
+              sebelum dapat membuat permintaan baru.
             </p>
           </div>
+          <button
+            type="button"
+            onClick={onOpenTransactions}
+            className="inline-flex items-center gap-1 px-3 py-1.5 font-semibold text-amber-950 bg-white border border-amber-300 rounded-lg hover:bg-amber-100 whitespace-nowrap shrink-0 self-start sm:self-center"
+          >
+            Isi Ulasan Sekarang
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
         </div>
       )}
 
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* FR-1.2 Input Permintaan Pengepul */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="lg:col-span-6 bg-white border border-slate-200 rounded-lg p-6 space-y-5"
+          className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4"
         >
           <div>
-            <h2 className="text-base font-semibold text-slate-900">
-              Input Permintaan Komoditas Pengepul (FR-1.2)
-            </h2>
+            <h2 className="text-base font-semibold text-slate-900">Catat Permintaan Beli</h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Tentukan jumlah kebutuhan, harga beli maksimal, syarat grade minimal, dan lokasi gudang/pasar tujuan.
+              {readOnly
+                ? 'Masuk sebagai akun Pengepul untuk mencatat permintaan beli baru.'
+                : 'Khusus gudang/pasar di Provinsi Jawa Barat untuk dicocokkan dengan petani.'}
             </p>
           </div>
 
           {successMsg && (
-            <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-md text-xs text-emerald-900">
+            <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-900">
               {successMsg}
             </div>
           )}
           {serverError && (
-            <div className="p-3 bg-red-50 border border-red-200 rounded-md text-xs text-red-900">
+            <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-xs text-red-900">
               {serverError}
             </div>
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="sm:col-span-2">
+          <div className="space-y-3.5">
+            <div>
               <label htmlFor="collector-name" className="block text-xs font-medium text-slate-700 mb-1">
-                Nama Pengepul / Usaha Dagang
+                Nama Pengepul / Usaha
               </label>
               <input
                 id="collector-name"
                 type="text"
                 list="existing-collectors-list"
-                placeholder="Contoh: PT Sentra Pangan Kramat Jati"
+                placeholder="Contoh: UD Pasar Induk Caringin"
                 value={collectorName}
+                disabled={readOnly}
                 onChange={(e) => setCollectorName(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600 disabled:bg-slate-50"
               />
               <datalist id="existing-collectors-list">
                 {Array.from(new Set(state.demands.map((d) => d.collectorName))).map((name) => (
@@ -184,92 +175,90 @@ export function CollectorPortal({
               )}
               {!reviewGate.allowed && (
                 <p className="text-xs text-red-700 font-medium mt-1">
-                  Pengepul ini masih memiliki {reviewGate.pendingReviewTransactions.length} pengiriman DELIVERED yang belum diulas. Selesaikan ulasan kualitas di bawah untuk membuka akses permintaan baru.
+                  Masih ada {reviewGate.pendingReviewTransactions.length} pengiriman belum diulas. Selesaikan ulasan di tab Transaksi dulu.
                 </p>
               )}
             </div>
 
-            <div>
-              <label htmlFor="collector-commodity" className="block text-xs font-medium text-slate-700 mb-1">
-                Komoditas Dicari
-              </label>
-              <select
-                id="collector-commodity"
-                value={commodity}
-                onChange={(e) => setCommodity(e.target.value as CommodityType)}
-                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-600"
-              >
-                {COMMODITIES.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label htmlFor="collector-commodity" className="block text-xs font-medium text-slate-700 mb-1">
+                  Komoditas
+                </label>
+                <select
+                  id="collector-commodity"
+                  value={commodity}
+                  onChange={(e) => setCommodity(e.target.value as CommodityType)}
+                  className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                >
+                  {COMMODITIES.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="collector-grade" className="block text-xs font-medium text-slate-700 mb-1">
+                  Grade Minimal
+                </label>
+                <select
+                  id="collector-grade"
+                  value={minGrade}
+                  onChange={(e) => setMinGrade(e.target.value as QualityGrade)}
+                  className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                >
+                  {QUALITY_GRADES.map((g) => (
+                    <option key={g} value={g}>
+                      Min. {g}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
 
-            <div>
-              <label htmlFor="collector-grade" className="block text-xs font-medium text-slate-700 mb-1">
-                Syarat Kualitas Minimal
-              </label>
-              <select
-                id="collector-grade"
-                value={minGrade}
-                onChange={(e) => setMinGrade(e.target.value as QualityGrade)}
-                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-600"
-              >
-                {QUALITY_GRADES.map((g) => (
-                  <option key={g} value={g}>
-                    Minimal {g}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label htmlFor="collector-needed" className="block text-xs font-medium text-slate-700 mb-1">
+                  Kebutuhan (kg)
+                </label>
+                <input
+                  id="collector-needed"
+                  type="number"
+                  min="10"
+                  step="10"
+                  value={neededKg}
+                  onChange={(e) => setNeededKg(e.target.value)}
+                  className="w-full px-3 py-2 text-sm font-mono bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                />
+                {errors.neededKg && <p className="text-xs text-red-700 mt-1">{errors.neededKg}</p>}
+              </div>
 
-            <div>
-              <label htmlFor="collector-needed" className="block text-xs font-medium text-slate-700 mb-1">
-                Jumlah Kebutuhan (kg)
-              </label>
-              <input
-                id="collector-needed"
-                type="number"
-                min="10"
-                step="10"
-                value={neededKg}
-                onChange={(e) => setNeededKg(e.target.value)}
-                className="w-full px-3 py-2 text-sm font-mono bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-600"
-              />
-              {errors.neededKg && <p className="text-xs text-red-700 mt-1">{errors.neededKg}</p>}
-            </div>
-
-            <div>
-              <label htmlFor="collector-max-price" className="block text-xs font-medium text-slate-700 mb-1">
-                Harga Beli Maksimal (IDR / kg)
-              </label>
-              <input
-                id="collector-max-price"
-                type="number"
-                min="1000"
-                step="500"
-                value={maxPricePerKg}
-                onChange={(e) => setMaxPricePerKg(e.target.value)}
-                className="w-full px-3 py-2 text-sm font-mono bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-600"
-              />
-              {errors.maxPricePerKg && (
-                <p className="text-xs text-red-700 mt-1">{errors.maxPricePerKg}</p>
-              )}
+              <div>
+                <label htmlFor="collector-max-price" className="block text-xs font-medium text-slate-700 mb-1">
+                  Harga Maks. (Rp/kg)
+                </label>
+                <input
+                  id="collector-max-price"
+                  type="number"
+                  min="1000"
+                  step="500"
+                  value={maxPricePerKg}
+                  onChange={(e) => setMaxPricePerKg(e.target.value)}
+                  className="w-full px-3 py-2 text-sm font-mono bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                />
+                {errors.maxPricePerKg && (
+                  <p className="text-xs text-red-700 mt-1">{errors.maxPricePerKg}</p>
+                )}
+              </div>
             </div>
           </div>
 
-          <div className="space-y-2.5 pt-2 border-t border-slate-100">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <label htmlFor="collector-location-label" className="text-xs font-medium text-slate-700">
-                Lokasi Gudang / Pasar Tujuan
-              </label>
-              <span className="text-xs font-mono text-slate-500 tabular-nums">
-                {coords.lat.toFixed(4)}, {coords.lng.toFixed(4)}
-              </span>
-            </div>
-
+          <div className="space-y-2.5 pt-3 border-t border-slate-100">
+            <label htmlFor="collector-location-label" className="block text-xs font-medium text-slate-700">
+              Lokasi Gudang / Pasar
+            </label>
             <div className="flex flex-wrap gap-1.5">
               {WAREHOUSE_LOCATION_PRESETS.map((preset) => (
                 <button
@@ -289,43 +278,57 @@ export function CollectorPortal({
                 </button>
               ))}
             </div>
-
             <input
               id="collector-location-label"
               type="text"
               value={locationLabel}
               onChange={(e) => setLocationLabel(e.target.value)}
-              className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
             />
-            {errors.locationLabel && (
-              <p className="text-xs text-red-700">{errors.locationLabel}</p>
-            )}
+            {errors.locationLabel && <p className="text-xs text-red-700">{errors.locationLabel}</p>}
             {errors.location && <p className="text-xs text-red-700">{errors.location}</p>}
 
-            <LocationPickerMap value={coords} onChange={setCoords} pinColor="collector" />
+            <button
+              type="button"
+              onClick={() => setShowMap((v) => !v)}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-900 hover:text-amber-950"
+            >
+              <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+              {showMap ? 'Sembunyikan peta' : 'Pilih titik di peta'}
+            </button>
+
+            {showMap && (
+              <div className="pt-1 space-y-1.5">
+                <p className="text-[11px] font-mono text-slate-500 tabular-nums">
+                  {coords.lat.toFixed(4)}, {coords.lng.toFixed(4)}
+                </p>
+                <LocationPickerMap value={coords} onChange={setCoords} pinColor="collector" />
+              </div>
+            )}
           </div>
 
           <button
             type="submit"
-            disabled={submitting || !reviewGate.allowed}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-white bg-slate-900 rounded-md hover:bg-slate-800 disabled:opacity-50 whitespace-nowrap"
+            disabled={submitting || !reviewGate.allowed || readOnly}
+            className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-white bg-slate-900 rounded-lg hover:bg-slate-800 disabled:opacity-50 whitespace-nowrap"
           >
             <Plus className="w-4 h-4" aria-hidden="true" />
-            {submitting
-              ? 'Menyimpan Permintaan...'
-              : !reviewGate.allowed
-                ? 'Diblokir — Selesaikan Review Kualitas'
-                : 'Publikasikan Permintaan Komoditas'}
+            {readOnly
+              ? 'Khusus Akun Pengepul'
+              : submitting
+                ? 'Menyimpan...'
+                : !reviewGate.allowed
+                  ? 'Selesaikan Ulasan Dulu'
+                  : 'Simpan Permintaan Beli'}
           </button>
         </form>
 
-        {/* Active Collector Demands Ledger */}
-        <div className="lg:col-span-6 bg-white border border-slate-200 rounded-lg overflow-hidden h-fit">
-          <div className="px-5 py-4 border-b border-slate-200">
-            <h3 className="text-sm font-semibold text-slate-900">Daftar Kuota Permintaan Pengepul</h3>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Kuota otomatis berkurang saat transaksi dikunci menjadi DEAL.
-            </p>
+        <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+            <h3 className="text-sm font-semibold text-slate-900">Permintaan Pengepul Aktif</h3>
+            <span className="text-xs text-slate-500 font-mono tabular-nums">
+              {state.demands.length} data
+            </span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
@@ -333,7 +336,7 @@ export function CollectorPortal({
                 <tr className="border-b border-slate-200 bg-slate-50 text-xs font-medium text-slate-500">
                   <th className="py-2.5 px-4">Pengepul</th>
                   <th className="py-2.5 px-4">Komoditas</th>
-                  <th className="py-2.5 px-4 text-right whitespace-nowrap">Sisa / Target</th>
+                  <th className="py-2.5 px-4 text-right whitespace-nowrap">Sisa Kuota</th>
                   <th className="py-2.5 px-4 text-right whitespace-nowrap">Status</th>
                 </tr>
               </thead>
@@ -354,8 +357,8 @@ export function CollectorPortal({
                       {formatNumber(d.remainingNeededKg, 0)} / {formatNumber(d.initialNeededKg, 0)} kg
                     </td>
                     <td className="py-3 px-4 text-right font-medium whitespace-nowrap">
-                      <span className={d.status === 'ACTIVE' ? 'text-emerald-700' : 'text-slate-500'}>
-                        {d.status}
+                      <span className={d.status === 'ACTIVE' ? 'text-emerald-700' : 'text-slate-400'}>
+                        {d.status === 'ACTIVE' ? 'Aktif' : 'Terpenuhi'}
                       </span>
                     </td>
                   </tr>
@@ -364,17 +367,7 @@ export function CollectorPortal({
             </table>
           </div>
         </div>
-      </section>
-
-      <DualRateCardView
-        transactions={state.transactions}
-        reviews={state.reviews}
-        viewMode="collector"
-        busyTxId={busyTxId}
-        onDecision={onDecision}
-        onAdvanceStatus={onAdvanceStatus}
-        onSubmitReview={onSubmitReview}
-      />
+      </div>
     </div>
   );
 }

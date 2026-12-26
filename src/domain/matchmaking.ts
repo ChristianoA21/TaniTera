@@ -15,6 +15,7 @@ import {
   Transaction,
   TransactionStatus,
 } from './types';
+import { isWithinWestJava } from './finance';
 
 export const GRADE_RANK: Record<QualityGrade, number> = {
   'Grade A': 3,
@@ -366,15 +367,8 @@ export function validateFarmerOfferInput(input: {
   if (!input.grade || !QUALITY_GRADES.includes(input.grade as QualityGrade)) {
     errors.grade = 'Pilih grade kualitas panen (A, B, atau C).';
   }
-  if (
-    !Number.isFinite(input.lat) ||
-    !Number.isFinite(input.lng) ||
-    (input.lat as number) < -11 ||
-    (input.lat as number) > 6 ||
-    (input.lng as number) < 95 ||
-    (input.lng as number) > 141
-  ) {
-    errors.location = 'Koordinat lokasi lahan harus berada dalam wilayah Indonesia.';
+  if (!isWithinWestJava(Number(input.lat), Number(input.lng))) {
+    errors.location = 'Cakupan MVP khusus Provinsi Jawa Barat. Pilih titik lokasi di wilayah Jawa Barat.';
   }
   if (!input.locationLabel || input.locationLabel.trim().length < 3) {
     errors.locationLabel = 'Nama lokasi lahan minimal 3 karakter.';
@@ -408,15 +402,8 @@ export function validateCollectorDemandInput(input: {
   if (!input.minGrade || !QUALITY_GRADES.includes(input.minGrade as QualityGrade)) {
     errors.minGrade = 'Pilih syarat kualitas minimal (A, B, atau C).';
   }
-  if (
-    !Number.isFinite(input.lat) ||
-    !Number.isFinite(input.lng) ||
-    (input.lat as number) < -11 ||
-    (input.lat as number) > 6 ||
-    (input.lng as number) < 95 ||
-    (input.lng as number) > 141
-  ) {
-    errors.location = 'Koordinat lokasi gudang/pasar harus berada dalam wilayah Indonesia.';
+  if (!isWithinWestJava(Number(input.lat), Number(input.lng))) {
+    errors.location = 'Cakupan MVP khusus Provinsi Jawa Barat. Pilih gudang/pasar di wilayah Jawa Barat.';
   }
   if (!input.locationLabel || input.locationLabel.trim().length < 3) {
     errors.locationLabel = 'Nama lokasi gudang/pasar minimal 3 karakter.';

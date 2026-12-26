@@ -8,11 +8,16 @@ import {
   useMap,
   useMapsLibrary,
 } from '@vis.gl/react-google-maps';
-import { CollectorDemand, Coordinates, FarmerOffer, Transaction } from '../domain/types';
+import {
+  CollectorDemand,
+  Coordinates,
+  FarmerOffer,
+  Transaction,
+  WEST_JAVA_CENTER,
+} from '../domain/types';
 import { formatIDR, formatNumber } from '../domain/matchmaking';
 
 const MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
-const JAVA_CENTER = { lat: -7.05, lng: 108.9 };
 
 /**
  * Decodes a Google encoded polyline string into LatLngLiteral array
@@ -132,11 +137,11 @@ export function OverviewLogisticsMap({
 
   if (!MAPS_API_KEY || MAPS_API_KEY === 'MY_GOOGLE_MAPS_API_KEY') {
     return (
-      <div className="h-[380px] w-full rounded-lg border border-slate-200 bg-slate-100 p-6 flex flex-col justify-between">
+      <div className="h-[340px] w-full rounded-lg border border-slate-200 bg-slate-100 p-6 flex flex-col justify-between">
         <div>
-          <p className="text-sm font-semibold text-slate-900">Peta Logistik Sentra Panen & Gudang</p>
+          <p className="text-sm font-semibold text-slate-900">Peta Lokasi Petani &amp; Pengepul (Jawa Barat)</p>
           <p className="text-xs text-slate-600 mt-1">
-            Menampilkan {activeOffers.length} lahan aktif dan {activeDemands.length} gudang pengepul.
+            {activeOffers.length} lokasi petani dan {activeDemands.length} lokasi pengepul aktif di Provinsi Jawa Barat.
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -156,11 +161,11 @@ export function OverviewLogisticsMap({
 
   return (
     <div className="w-full">
-      <div className="h-[380px] w-full rounded-lg overflow-hidden border border-slate-200 relative">
+      <div className="h-[340px] w-full rounded-lg overflow-hidden border border-slate-200 relative">
         <APIProvider apiKey={MAPS_API_KEY} language="id" region="ID">
           <GoogleMap
-            defaultCenter={JAVA_CENTER}
-            defaultZoom={7}
+            defaultCenter={WEST_JAVA_CENTER}
+            defaultZoom={8}
             mapId="DEMO_MAP_ID"
             gestureHandling="greedy"
             fullscreenControl={false}
@@ -232,16 +237,15 @@ export function OverviewLogisticsMap({
           </GoogleMap>
         </APIProvider>
       </div>
-      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-        <div className="flex items-center gap-4">
-          <span>Pin Hijau: Lokasi Lahan Petani ({activeOffers.length})</span>
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <div className="flex items-center gap-2">
+          <span>Hijau: Petani ({activeOffers.length})</span>
           <span aria-hidden="true">·</span>
-          <span>Pin Kuning: Gudang/Pasar Pengepul ({activeDemands.length})</span>
+          <span>Oranye: Pengepul ({activeDemands.length})</span>
         </div>
         {highlightedTransaction && (
-          <span className="font-mono text-emerald-800 tabular-nums">
-            Rute Terpilih: {highlightedTransaction.routeFuel.oneWayDistanceKm} km (
-            {highlightedTransaction.routeFuel.roundTripDistanceKm} km PP)
+          <span className="font-mono text-slate-700 tabular-nums">
+            Rute: {highlightedTransaction.routeFuel.roundTripDistanceKm} km PP
           </span>
         )}
       </div>

@@ -1,11 +1,47 @@
 {
   "fuelConfig": {
-    "fuelType": "Dexlite / Biosolar Logistik",
+    "fuelType": "Dexlite",
+    "pertaminaProduct": "Dexlite",
+    "sourceMode": "pertamina_auto",
+    "region": "Jawa Barat",
     "pricePerLiterIdr": 13500,
     "consumptionKmPerLiter": 8.5,
     "vehicleClass": "Truk Ringan / Pikap L300",
-    "updatedAt": "2026-12-16T11:46:43.277Z"
+    "lastSyncedAt": "2026-12-26T10:20:43.300Z",
+    "syncStatusMessage": "Acuan otomatis BUMN Pertamina wilayah Provinsi Jawa Barat.",
+    "updatedAt": "2026-12-26T10:20:43.300Z"
   },
+  "users": [
+    {
+      "id": "user-petani-demo",
+      "email": "petani@tanitera.id",
+      "role": "farmer",
+      "displayName": "Pak Hendra Wijaya (Poktan Cikajang)",
+      "linkedEntityId": "farmer-hendra",
+      "linkedLocation": "Cikajang, Garut",
+      "passwordHash": "8ca748600cfaa564435b248100829601124a60e995f18ffda99b19c0122045a03d12755df148a5cdd1c411247d184e83934e6e93d6d09447d93f275977b88974",
+      "passwordSalt": "895f9edb492adb39637e37151486d6cf"
+    },
+    {
+      "id": "user-pengepul-demo",
+      "email": "pengepul@tanitera.id",
+      "role": "collector",
+      "displayName": "UD Pasar Induk Caringin",
+      "linkedEntityId": "collector-caringin",
+      "linkedLocation": "Pasar Induk Caringin, Bandung",
+      "passwordHash": "c36878a2d60497f37df4af2ba4fcbee704d0517107a839b29412a3ba4e686c19e526b6ea8f7277db7b216e3b87f3a47d63ac380bf1fddc387cfe81d4298cc192",
+      "passwordSalt": "b3f70a0194b47b791b19e07d59362e9a"
+    },
+    {
+      "id": "user-admin-demo",
+      "email": "admin@tanitera.id",
+      "role": "admin",
+      "displayName": "Admin Master (Pemprov Jawa Barat)",
+      "linkedLocation": "Bandung, Jawa Barat",
+      "passwordHash": "b19e921f73f4a2ba66efc3aab049c767223d7309d49a05c3ab284e56699f7508c07d877fe17ca6c04df8b7308adc1fe8ce6bc0cde0feb9f0550258e02e63f2a5",
+      "passwordSalt": "c4ff426ad1a7976f4d6ef450bf484726"
+    }
+  ],
   "offers": [
     {
       "id": "offer-cabai-garut",
@@ -18,12 +54,12 @@
       "location": {
         "lat": -7.362,
         "lng": 107.792,
-        "label": "Cikajang, Garut (Sentra Cabai)"
+        "label": "Cikajang, Garut"
       },
       "grade": "Grade A",
       "status": "ACTIVE",
-      "createdAt": "2026-12-16T12:24:43.277Z",
-      "updatedAt": "2026-12-16T12:24:43.277Z"
+      "createdAt": "2026-12-26T10:25:43.449Z",
+      "updatedAt": "2026-12-26T10:25:43.450Z"
     },
     {
       "id": "offer-cabai-lembang",
@@ -40,65 +76,101 @@
       },
       "grade": "Grade B",
       "status": "ACTIVE",
-      "createdAt": "2026-12-16T12:28:43.277Z",
-      "updatedAt": "2026-12-16T12:28:43.277Z"
+      "createdAt": "2026-12-26T10:30:43.450Z",
+      "updatedAt": "2026-12-26T10:30:43.450Z"
     },
     {
-      "id": "offer-bawang-brebes",
+      "id": "offer-bawang-majalengka",
       "farmerId": "farmer-siti",
-      "farmerName": "Ibu Siti Aminah (Tani Makmur Brebes)",
+      "farmerName": "Ibu Siti Aminah (Tani Makmur Majalengka)",
       "commodity": "Bawang Merah",
       "initialStockKg": 2000,
       "remainingStockKg": 2000,
       "expectedPricePerKg": 26000,
       "location": {
-        "lat": -6.8731,
-        "lng": 109.0422,
-        "label": "Wanasari, Brebes (Sentra Bawang)"
+        "lat": -6.8962,
+        "lng": 108.3168,
+        "label": "Argapura, Majalengka"
       },
       "grade": "Grade A",
       "status": "ACTIVE",
-      "createdAt": "2026-12-16T12:18:43.277Z",
-      "updatedAt": "2026-12-16T12:18:43.277Z"
+      "createdAt": "2026-12-26T10:18:43.450Z",
+      "updatedAt": "2026-12-26T10:18:43.450Z"
     },
     {
-      "id": "offer-jagung-grobogan",
+      "id": "offer-jagung-indramayu",
       "farmerId": "farmer-sutrisno",
-      "farmerName": "Pak Sutrisno (Koperasi Tani Grobogan)",
+      "farmerName": "Pak Sutrisno (Koperasi Tani Indramayu)",
       "commodity": "Jagung",
       "initialStockKg": 3500,
       "remainingStockKg": 2000,
       "expectedPricePerKg": 5400,
       "location": {
-        "lat": -7.0281,
-        "lng": 110.9225,
-        "label": "Grobogan, Jawa Tengah (Sentra Jagung)"
+        "lat": -6.4589,
+        "lng": 107.9432,
+        "label": "Haurgeulis, Indramayu"
       },
       "grade": "Grade A",
       "status": "ACTIVE",
-      "createdAt": "2026-12-15T22:00:00.000Z",
-      "updatedAt": "2026-12-16T00:10:00.000Z"
+      "createdAt": "2026-12-26T08:30:43.450Z",
+      "updatedAt": "2026-12-26T09:20:43.450Z"
+    },
+    {
+      "id": "offer-tomat-ciwidey",
+      "farmerId": "farmer-hendra",
+      "farmerName": "Pak Hendra Wijaya (Poktan Cikajang)",
+      "commodity": "Tomat",
+      "initialStockKg": 900,
+      "remainingStockKg": 900,
+      "expectedPricePerKg": 9500,
+      "location": {
+        "lat": -7.0928,
+        "lng": 107.4563,
+        "label": "Ciwidey, Kab. Bandung"
+      },
+      "grade": "Grade A",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-26T10:05:43.450Z",
+      "updatedAt": "2026-12-26T10:05:43.450Z"
+    },
+    {
+      "id": "offer-kentang-garut",
+      "farmerId": "farmer-darmawan",
+      "farmerName": "Pak Darmawan (Lembang Agri)",
+      "commodity": "Kentang",
+      "initialStockKg": 1100,
+      "remainingStockKg": 1100,
+      "expectedPricePerKg": 14500,
+      "location": {
+        "lat": -6.8115,
+        "lng": 107.6178,
+        "label": "Lembang, Bandung Barat"
+      },
+      "grade": "Grade A",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-26T09:50:43.450Z",
+      "updatedAt": "2026-12-26T09:50:43.450Z"
+    },
+    {
+      "id": "offer-beras-karawang",
+      "farmerId": "farmer-sutrisno",
+      "farmerName": "Pak Sutrisno (Koperasi Tani Indramayu)",
+      "commodity": "Beras Organik",
+      "initialStockKg": 1800,
+      "remainingStockKg": 1800,
+      "expectedPricePerKg": 15200,
+      "location": {
+        "lat": -6.1586,
+        "lng": 107.2959,
+        "label": "Rengasdengklok, Karawang"
+      },
+      "grade": "Grade A",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-26T09:30:43.450Z",
+      "updatedAt": "2026-12-26T09:30:43.450Z"
     }
   ],
   "demands": [
-    {
-      "id": "demand-cabai-kramatjati",
-      "collectorId": "collector-kramatjati",
-      "collectorName": "PT Sentra Pangan Kramat Jati",
-      "commodity": "Cabai Merah",
-      "initialNeededKg": 1000,
-      "remainingNeededKg": 1000,
-      "maxPricePerKg": 36500,
-      "location": {
-        "lat": -6.2889,
-        "lng": 106.8662,
-        "label": "Pasar Induk Kramat Jati, Jakarta Timur"
-      },
-      "minGrade": "Grade A",
-      "status": "ACTIVE",
-      "createdAt": "2026-12-16T01:20:00.000Z",
-      "updatedAt": "2026-12-16T01:20:00.000Z"
-    },
     {
       "id": "demand-cabai-caringin",
       "collectorId": "collector-caringin",
@@ -106,7 +178,7 @@
       "commodity": "Cabai Merah",
       "initialNeededKg": 1000,
       "remainingNeededKg": 1000,
-      "maxPricePerKg": 33200,
+      "maxPricePerKg": 35500,
       "location": {
         "lat": -6.9428,
         "lng": 107.5812,
@@ -114,170 +186,344 @@
       },
       "minGrade": "Grade B",
       "status": "ACTIVE",
-      "createdAt": "2026-12-16T01:30:00.000Z",
-      "updatedAt": "2026-12-16T01:30:00.000Z"
+      "createdAt": "2026-12-26T10:15:43.450Z",
+      "updatedAt": "2026-12-26T10:15:43.450Z"
     },
     {
-      "id": "demand-bawang-semarang",
-      "collectorId": "collector-semarang",
-      "collectorName": "CV Agro Nusantara Semarang",
-      "commodity": "Bawang Merah",
-      "initialNeededKg": 1500,
-      "remainingNeededKg": 1500,
-      "maxPricePerKg": 29000,
-      "location": {
-        "lat": -6.9708,
-        "lng": 110.4256,
-        "label": "Pasar Johar / Gudang Agro Semarang"
-      },
-      "minGrade": "Grade A",
-      "status": "ACTIVE",
-      "createdAt": "2026-12-16T00:50:00.000Z",
-      "updatedAt": "2026-12-16T00:50:00.000Z"
-    },
-    {
-      "id": "demand-bawang-cibitung",
+      "id": "demand-cabai-cibitung",
       "collectorId": "collector-cibitung",
       "collectorName": "UD Sumber Hasil Cibitung",
-      "commodity": "Bawang Merah",
-      "initialNeededKg": 1200,
-      "remainingNeededKg": 1200,
-      "maxPricePerKg": 27800,
+      "commodity": "Cabai Merah",
+      "initialNeededKg": 1000,
+      "remainingNeededKg": 1000,
+      "maxPricePerKg": 36800,
       "location": {
         "lat": -6.2636,
         "lng": 107.0908,
         "label": "Pasar Induk Cibitung, Bekasi"
       },
-      "minGrade": "Grade B",
+      "minGrade": "Grade A",
       "status": "ACTIVE",
-      "createdAt": "2026-12-16T00:55:00.000Z",
-      "updatedAt": "2026-12-16T00:55:00.000Z"
+      "createdAt": "2026-12-26T10:10:43.450Z",
+      "updatedAt": "2026-12-26T10:10:43.450Z"
     },
     {
-      "id": "demand-jagung-jogja",
-      "collectorId": "collector-jogja",
-      "collectorName": "Koperasi Pakan Giwangan",
+      "id": "demand-bawang-cirebon",
+      "collectorId": "collector-cirebon",
+      "collectorName": "CV Agro Jagasatru Cirebon",
+      "commodity": "Bawang Merah",
+      "initialNeededKg": 1500,
+      "remainingNeededKg": 1500,
+      "maxPricePerKg": 29000,
+      "location": {
+        "lat": -6.7277,
+        "lng": 108.5621,
+        "label": "Pasar Jagasatru, Cirebon"
+      },
+      "minGrade": "Grade A",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-26T10:00:43.450Z",
+      "updatedAt": "2026-12-26T10:00:43.450Z"
+    },
+    {
+      "id": "demand-bawang-bogor",
+      "collectorId": "collector-bogor",
+      "collectorName": "UD Pasar Kemang Bogor",
+      "commodity": "Bawang Merah",
+      "initialNeededKg": 1200,
+      "remainingNeededKg": 1200,
+      "maxPricePerKg": 27900,
+      "location": {
+        "lat": -6.5515,
+        "lng": 106.7689,
+        "label": "Pasar Induk Kemang, Bogor"
+      },
+      "minGrade": "Grade B",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-26T09:55:43.450Z",
+      "updatedAt": "2026-12-26T09:55:43.450Z"
+    },
+    {
+      "id": "demand-jagung-gedebage",
+      "collectorId": "collector-gedebage",
+      "collectorName": "Koperasi Pakan Gedebage",
       "commodity": "Jagung",
       "initialNeededKg": 1500,
       "remainingNeededKg": 0,
       "maxPricePerKg": 6100,
       "location": {
-        "lat": -7.8342,
-        "lng": 110.3886,
-        "label": "Pasar Induk Giwangan, Yogyakarta"
+        "lat": -6.9472,
+        "lng": 107.6941,
+        "label": "Pasar Gedebage, Bandung"
       },
       "minGrade": "Grade A",
       "status": "FULFILLED",
-      "createdAt": "2026-12-15T22:10:00.000Z",
-      "updatedAt": "2026-12-16T00:10:00.000Z"
+      "createdAt": "2026-12-26T08:10:43.450Z",
+      "updatedAt": "2026-12-26T09:20:43.450Z"
+    },
+    {
+      "id": "demand-tomat-caringin",
+      "collectorId": "collector-caringin",
+      "collectorName": "UD Pasar Induk Caringin",
+      "commodity": "Tomat",
+      "initialNeededKg": 600,
+      "remainingNeededKg": 600,
+      "maxPricePerKg": 11200,
+      "location": {
+        "lat": -6.9428,
+        "lng": 107.5812,
+        "label": "Pasar Induk Caringin, Bandung"
+      },
+      "minGrade": "Grade A",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-26T10:08:43.450Z",
+      "updatedAt": "2026-12-26T10:08:43.450Z"
     }
   ],
   "transactions": [
     {
-      "id": "tx-seed-bawang-pending",
-      "offerId": "offer-bawang-brebes",
-      "demandId": "demand-bawang-semarang",
-      "farmerId": "farmer-siti",
-      "farmerName": "Ibu Siti Aminah (Tani Makmur Brebes)",
-      "collectorId": "collector-semarang",
-      "collectorName": "CV Agro Nusantara Semarang",
-      "commodity": "Bawang Merah",
+      "id": "tx-seed-cabai-pending",
+      "offerId": "offer-cabai-garut",
+      "demandId": "demand-cabai-caringin",
+      "farmerId": "farmer-hendra",
+      "farmerName": "Pak Hendra Wijaya (Poktan Cikajang)",
+      "collectorId": "collector-caringin",
+      "collectorName": "UD Pasar Induk Caringin",
+      "commodity": "Cabai Merah",
       "grade": "Grade A",
-      "volumeKg": 1500,
-      "dealPricePerKg": 28000,
+      "volumeKg": 800,
+      "dealPricePerKg": 34200,
       "routeFuel": {
-        "oneWayDistanceKm": 168.5,
-        "roundTripDistanceKm": 337,
-        "estimatedDurationMinutes": 155,
-        "fuelLitersNeeded": 39.65,
-        "totalFuelCostIdr": 535236,
-        "farmerFuelShareIdr": 267618,
-        "collectorFuelShareIdr": 267618,
+        "oneWayDistanceKm": 62.4,
+        "roundTripDistanceKm": 124.8,
+        "estimatedDurationMinutes": 95,
+        "fuelLitersNeeded": 14.68,
+        "totalFuelCostIdr": 198212,
+        "farmerFuelShareIdr": 99106,
+        "collectorFuelShareIdr": 99106,
         "routeSource": "road_estimate_fallback"
       },
       "farmerRateCard": {
-        "volumeKg": 1500,
-        "dealPricePerKg": 28000,
-        "grossTotalIdr": 42000000,
-        "fuelDeductionIdr": 267618,
-        "netTotalReceivedIdr": 41732382,
-        "netPricePerKg": 27822,
-        "roundTripDistanceKm": 337,
-        "collectorName": "CV Agro Nusantara Semarang",
-        "collectorLocationLabel": "Pasar Johar / Gudang Agro Semarang",
-        "aiReasoningSummary": "Meskipun rute tol Trans-Jawa ke Semarang menempuh 337 km PP dengan porsi 50% BBM Rp 267.618, harga kesepakatan Rp 28.000/kg menghasilkan pendapatan bersih Rp 41.732.382 (Rp 27.822/kg bersih), lebih tinggi Rp 1.580.000 dibanding penawaran Cibitung."
+        "volumeKg": 800,
+        "dealPricePerKg": 34200,
+        "grossTotalIdr": 27360000,
+        "fuelDeductionIdr": 99106,
+        "netTotalReceivedIdr": 27260894,
+        "netPricePerKg": 34076,
+        "roundTripDistanceKm": 124.8,
+        "collectorName": "UD Pasar Induk Caringin",
+        "collectorLocationLabel": "Pasar Induk Caringin, Bandung",
+        "aiReasoningSummary": "Rute Cikajang, Garut ke Pasar Induk Caringin, Bandung hanya 124,8 km PP sehingga potongan 50% BBM Dexlite sangat ringan (Rp 99.106) dan petani menerima bersih Rp 27.260.894 (Rp 34.076/kg)."
       },
       "collectorRateCard": {
-        "volumeKg": 1500,
-        "dealPricePerKg": 28000,
-        "commodityCostIdr": 42000000,
-        "fuelAdditionIdr": 267618,
-        "landedCostTotalIdr": 42267618,
-        "landedCostPerKg": 28178,
-        "roundTripDistanceKm": 337,
-        "farmerName": "Ibu Siti Aminah (Tani Makmur Brebes)",
-        "farmerLocationLabel": "Wanasari, Brebes (Sentra Bawang)",
+        "volumeKg": 800,
+        "dealPricePerKg": 34200,
+        "commodityCostIdr": 27360000,
+        "fuelAdditionIdr": 99106,
+        "landedCostTotalIdr": 27459106,
+        "landedCostPerKg": 34324,
+        "roundTripDistanceKm": 124.8,
+        "farmerName": "Pak Hendra Wijaya (Poktan Cikajang)",
+        "farmerLocationLabel": "Cikajang, Garut",
         "claimedGrade": "Grade A",
-        "farmerAverageRating": 4.8,
-        "farmerReviewCount": 1,
-        "qualityReputationSummary": "Klaim Grade A didukung rekam jejak rating 4,8/5 dari pengiriman sebelumnya (umbi kering simpan optimal, susut bobot 0,9%, karung jaring akurat)."
+        "farmerAverageRating": 4.9,
+        "farmerReviewCount": 2,
+        "qualityReputationSummary": "Reputasi Pak Hendra sangat baik: rata-rata 4,9/5 dari 2 pengiriman sebelumnya di Jawa Barat dengan susut bobot di bawah 1,5%."
       },
       "status": "PENDING_APPROVAL",
       "farmerApproved": false,
       "collectorApproved": false,
       "attemptNumber": 1,
+      "auditLogId": "audit-seed-cabai",
+      "createdAt": "2026-12-26T10:32:43.450Z",
+      "updatedAt": "2026-12-26T10:32:43.450Z"
+    },
+    {
+      "id": "tx-seed-cabai-caringin-done",
+      "offerId": "offer-cabai-garut",
+      "demandId": "demand-cabai-caringin",
+      "farmerId": "farmer-hendra",
+      "farmerName": "Pak Hendra Wijaya (Poktan Cikajang)",
+      "collectorId": "collector-caringin",
+      "collectorName": "UD Pasar Induk Caringin",
+      "commodity": "Cabai Merah",
+      "grade": "Grade A",
+      "volumeKg": 600,
+      "dealPricePerKg": 35000,
+      "routeFuel": {
+        "oneWayDistanceKm": 62.4,
+        "roundTripDistanceKm": 124.8,
+        "estimatedDurationMinutes": 98,
+        "fuelLitersNeeded": 14.68,
+        "totalFuelCostIdr": 198212,
+        "farmerFuelShareIdr": 99106,
+        "collectorFuelShareIdr": 99106,
+        "routeSource": "road_estimate_fallback"
+      },
+      "farmerRateCard": {
+        "volumeKg": 600,
+        "dealPricePerKg": 35000,
+        "grossTotalIdr": 21000000,
+        "fuelDeductionIdr": 99106,
+        "netTotalReceivedIdr": 20900894,
+        "netPricePerKg": 34835,
+        "roundTripDistanceKm": 124.8,
+        "collectorName": "UD Pasar Induk Caringin",
+        "collectorLocationLabel": "Pasar Induk Caringin, Bandung",
+        "aiReasoningSummary": "Pembelian historis Cabai Merah Grade A dari Garut ke Caringin pada Rp 35.000/kg menghasilkan margin sehat bagi kedua pihak."
+      },
+      "collectorRateCard": {
+        "volumeKg": 600,
+        "dealPricePerKg": 35000,
+        "commodityCostIdr": 21000000,
+        "fuelAdditionIdr": 99106,
+        "landedCostTotalIdr": 21099106,
+        "landedCostPerKg": 35165,
+        "roundTripDistanceKm": 124.8,
+        "farmerName": "Pak Hendra Wijaya (Poktan Cikajang)",
+        "farmerLocationLabel": "Cikajang, Garut",
+        "claimedGrade": "Grade A",
+        "farmerAverageRating": 4.9,
+        "farmerReviewCount": 1,
+        "qualityReputationSummary": "Petani memiliki rata-rata rating 4.9/5 dari 1 pengiriman sebelumnya. Catatan terbaru: \"Cabai merah keriting petik pagi dari Garut, kadar air rendah, susut bobot di bawah 1,5%.\"."
+      },
+      "status": "COMPLETED_REVIEWED",
+      "farmerApproved": true,
+      "collectorApproved": true,
+      "attemptNumber": 1,
+      "auditLogId": "audit-seed-cabai",
+      "deliverySchedule": {
+        "dispatchWindow": "Minggu lalu, 05:00 – 07:30 WIB",
+        "pickupLocation": "Cikajang, Garut",
+        "dropoffLocation": "Pasar Induk Caringin, Bandung",
+        "vehicleRecommendation": "Truk Ringan / Pikap L300",
+        "instructions": "Kemasan keranjang berventilasi baik, surat jalan digital tersedia.",
+        "confirmedAt": "2026-12-26T08:00:43.450Z"
+      },
+      "reviewId": "rev-hendra-1",
+      "createdAt": "2026-12-26T07:30:43.450Z",
+      "dealLockedAt": "2026-12-26T08:00:43.450Z",
+      "deliveredAt": "2026-12-26T08:40:43.450Z",
+      "reviewedAt": "2026-12-26T08:50:43.450Z",
+      "updatedAt": "2026-12-26T08:50:43.450Z"
+    },
+    {
+      "id": "tx-seed-bawang-done",
+      "offerId": "offer-bawang-majalengka",
+      "demandId": "demand-bawang-cirebon",
+      "farmerId": "farmer-siti",
+      "farmerName": "Ibu Siti Aminah (Tani Makmur Majalengka)",
+      "collectorId": "collector-cirebon",
+      "collectorName": "CV Agro Jagasatru Cirebon",
+      "commodity": "Bawang Merah",
+      "grade": "Grade A",
+      "volumeKg": 1000,
+      "dealPricePerKg": 28000,
+      "routeFuel": {
+        "oneWayDistanceKm": 54.2,
+        "roundTripDistanceKm": 108.4,
+        "estimatedDurationMinutes": 80,
+        "fuelLitersNeeded": 12.75,
+        "totalFuelCostIdr": 172166,
+        "farmerFuelShareIdr": 86083,
+        "collectorFuelShareIdr": 86083,
+        "routeSource": "road_estimate_fallback"
+      },
+      "farmerRateCard": {
+        "volumeKg": 1000,
+        "dealPricePerKg": 28000,
+        "grossTotalIdr": 28000000,
+        "fuelDeductionIdr": 86083,
+        "netTotalReceivedIdr": 27913917,
+        "netPricePerKg": 27914,
+        "roundTripDistanceKm": 108.4,
+        "collectorName": "CV Agro Jagasatru Cirebon",
+        "collectorLocationLabel": "Pasar Jagasatru, Cirebon",
+        "aiReasoningSummary": "Rute Argapura, Majalengka ke Pasar Jagasatru, Cirebon sepanjang 108,4 km PP menghemat biaya BBM dibanding tujuan lintas Jawa Barat bagian barat."
+      },
+      "collectorRateCard": {
+        "volumeKg": 1000,
+        "dealPricePerKg": 28000,
+        "commodityCostIdr": 28000000,
+        "fuelAdditionIdr": 86083,
+        "landedCostTotalIdr": 28086083,
+        "landedCostPerKg": 28086,
+        "roundTripDistanceKm": 108.4,
+        "farmerName": "Ibu Siti Aminah (Tani Makmur Majalengka)",
+        "farmerLocationLabel": "Argapura, Majalengka",
+        "claimedGrade": "Grade A",
+        "farmerAverageRating": 4.8,
+        "farmerReviewCount": 1,
+        "qualityReputationSummary": "Petani memiliki rata-rata rating 4.8/5 dari 1 pengiriman sebelumnya. Catatan terbaru: \"Kadar air rendah, tidak ada umbi busuk, karung jaring tertimbang akurat.\"."
+      },
+      "status": "COMPLETED_REVIEWED",
+      "farmerApproved": true,
+      "collectorApproved": true,
+      "attemptNumber": 1,
       "auditLogId": "audit-seed-bawang",
-      "createdAt": "2026-12-16T12:30:43.277Z",
-      "updatedAt": "2026-12-16T12:30:43.277Z"
+      "deliverySchedule": {
+        "dispatchWindow": "3 hari lalu, 06:00 – 08:30 WIB",
+        "pickupLocation": "Argapura, Majalengka",
+        "dropoffLocation": "Pasar Jagasatru, Cirebon",
+        "vehicleRecommendation": "Truk Ringan / Pikap L300",
+        "instructions": "Gunakan karung jaring 25 kg kering simpan.",
+        "confirmedAt": "2026-12-26T06:30:43.450Z"
+      },
+      "reviewId": "rev-siti-1",
+      "createdAt": "2026-12-26T05:50:43.450Z",
+      "dealLockedAt": "2026-12-26T06:30:43.450Z",
+      "deliveredAt": "2026-12-26T07:35:43.450Z",
+      "reviewedAt": "2026-12-26T07:50:43.450Z",
+      "updatedAt": "2026-12-26T07:50:43.450Z"
     },
     {
       "id": "tx-seed-jagung-done",
-      "offerId": "offer-jagung-grobogan",
-      "demandId": "demand-jagung-jogja",
+      "offerId": "offer-jagung-indramayu",
+      "demandId": "demand-jagung-gedebage",
       "farmerId": "farmer-sutrisno",
-      "farmerName": "Pak Sutrisno (Koperasi Tani Grobogan)",
-      "collectorId": "collector-jogja",
-      "collectorName": "Koperasi Pakan Giwangan",
+      "farmerName": "Pak Sutrisno (Koperasi Tani Indramayu)",
+      "collectorId": "collector-gedebage",
+      "collectorName": "Koperasi Pakan Gedebage",
       "commodity": "Jagung",
       "grade": "Grade A",
       "volumeKg": 1500,
       "dealPricePerKg": 5900,
       "routeFuel": {
-        "oneWayDistanceKm": 138.4,
-        "roundTripDistanceKm": 276.8,
-        "estimatedDurationMinutes": 165,
-        "fuelLitersNeeded": 32.56,
-        "totalFuelCostIdr": 439624,
-        "farmerFuelShareIdr": 219812,
-        "collectorFuelShareIdr": 219812,
+        "oneWayDistanceKm": 96.5,
+        "roundTripDistanceKm": 193,
+        "estimatedDurationMinutes": 130,
+        "fuelLitersNeeded": 22.71,
+        "totalFuelCostIdr": 306530,
+        "farmerFuelShareIdr": 153265,
+        "collectorFuelShareIdr": 153265,
         "routeSource": "road_estimate_fallback"
       },
       "farmerRateCard": {
         "volumeKg": 1500,
         "dealPricePerKg": 5900,
         "grossTotalIdr": 8850000,
-        "fuelDeductionIdr": 219812,
-        "netTotalReceivedIdr": 8630188,
-        "netPricePerKg": 5753,
-        "roundTripDistanceKm": 276.8,
-        "collectorName": "Koperasi Pakan Giwangan",
-        "collectorLocationLabel": "Pasar Induk Giwangan, Yogyakarta",
-        "aiReasoningSummary": "Koperasi Pakan Giwangan menawarkan harga Rp 5.900/kg untuk 1.500 kg Jagung Grade A sehingga pendapatan bersih petani mencapai Rp 8.630.000 setelah potongan 50% BBM."
+        "fuelDeductionIdr": 153265,
+        "netTotalReceivedIdr": 8696735,
+        "netPricePerKg": 5798,
+        "roundTripDistanceKm": 193,
+        "collectorName": "Koperasi Pakan Gedebage",
+        "collectorLocationLabel": "Pasar Gedebage, Bandung",
+        "aiReasoningSummary": "Rute Haurgeulis, Indramayu ke Pasar Gedebage, Bandung sepanjang 193 km PP dengan harga kesepakatan Rp 5.900/kg."
       },
       "collectorRateCard": {
         "volumeKg": 1500,
         "dealPricePerKg": 5900,
         "commodityCostIdr": 8850000,
-        "fuelAdditionIdr": 219812,
-        "landedCostTotalIdr": 9069812,
-        "landedCostPerKg": 6047,
-        "roundTripDistanceKm": 276.8,
-        "farmerName": "Pak Sutrisno (Koperasi Tani Grobogan)",
-        "farmerLocationLabel": "Grobogan, Jawa Tengah (Sentra Jagung)",
+        "fuelAdditionIdr": 153265,
+        "landedCostTotalIdr": 9003265,
+        "landedCostPerKg": 6002,
+        "roundTripDistanceKm": 193,
+        "farmerName": "Pak Sutrisno (Koperasi Tani Indramayu)",
+        "farmerLocationLabel": "Haurgeulis, Indramayu",
         "claimedGrade": "Grade A",
         "farmerAverageRating": 4.9,
         "farmerReviewCount": 1,
-        "qualityReputationSummary": "Petani memiliki rata-rata rating 4.9/5 dari 1 pengiriman sebelumnya. Catatan terbaru: \"Biji bersih dari tongkol, kadar air seragam 14%, tidak berjamur, sangat memuaskan.\"."
+        "qualityReputationSummary": "Petani memiliki rata-rata rating 4.9/5 dari 1 pengiriman sebelumnya. Catatan terbaru: \"Biji bersih, kadar air seragam 14%, tidak berjamur.\"."
       },
       "status": "COMPLETED_REVIEWED",
       "farmerApproved": true,
@@ -285,25 +531,25 @@
       "attemptNumber": 1,
       "auditLogId": "audit-seed-jagung",
       "deliverySchedule": {
-        "dispatchWindow": "16 Des 2026, 04:30 – 07:30 WIB",
-        "pickupLocation": "Grobogan, Jawa Tengah (Sentra Jagung)",
-        "dropoffLocation": "Pasar Induk Giwangan, Yogyakarta",
-        "vehicleRecommendation": "Truk Engkel / Pikap Bak Terbuka (kapasitas 1,5–2 ton)",
-        "instructions": "Gunakan terpal kedap air, serahkan surat jalan digital saat bongkar muat di Pasar Giwangan.",
-        "confirmedAt": "2026-12-15T22:52:00.000Z"
+        "dispatchWindow": "5 hari lalu, 04:30 – 07:30 WIB",
+        "pickupLocation": "Haurgeulis, Indramayu",
+        "dropoffLocation": "Pasar Gedebage, Bandung",
+        "vehicleRecommendation": "Truk Engkel / Pikap Bak Terbuka",
+        "instructions": "Gunakan terpal kedap air saat perjalanan menuju Bandung.",
+        "confirmedAt": "2026-12-26T08:40:43.450Z"
       },
       "reviewId": "rev-sutrisno-1",
-      "createdAt": "2026-12-15T22:15:00.000Z",
-      "dealLockedAt": "2026-12-15T22:52:00.000Z",
-      "deliveredAt": "2026-12-16T00:40:00.000Z",
-      "reviewedAt": "2026-12-16T00:55:00.000Z",
-      "updatedAt": "2026-12-16T00:55:00.000Z"
+      "createdAt": "2026-12-26T08:15:43.450Z",
+      "dealLockedAt": "2026-12-26T08:40:43.450Z",
+      "deliveredAt": "2026-12-26T09:05:43.450Z",
+      "reviewedAt": "2026-12-26T09:15:43.450Z",
+      "updatedAt": "2026-12-26T09:15:43.450Z"
     }
   ],
   "reviews": [
     {
       "id": "rev-hendra-1",
-      "transactionId": "tx-hist-hendra-1",
+      "transactionId": "tx-seed-cabai-caringin-done",
       "farmerId": "farmer-hendra",
       "farmerName": "Pak Hendra Wijaya (Poktan Cikajang)",
       "collectorId": "collector-caringin",
@@ -314,8 +560,8 @@
       "freshnessNote": "Sangat segar, tangkai hijau utuh",
       "gradeComplianceNote": "100% sesuai spesifikasi Grade A",
       "weightShrinkagePercent": 1.1,
-      "conditionNotes": "Cabai merah keriting petik pagi, kadar air rendah, susut bobot di bawah 1,5%, sortasi sangat konsisten.",
-      "createdAt": "2026-12-08T09:00:00.000Z"
+      "conditionNotes": "Cabai merah keriting petik pagi dari Garut, kadar air rendah, susut bobot di bawah 1,5%.",
+      "createdAt": "2026-12-26T08:50:43.450Z"
     },
     {
       "id": "rev-hendra-2",
@@ -327,11 +573,11 @@
       "commodity": "Cabai Merah",
       "claimedGrade": "Grade A",
       "rating": 4.8,
-      "freshnessNote": "Segar sampai gudang meski rute lintas kota",
+      "freshnessNote": "Segar sampai Bekasi",
       "gradeComplianceNote": "Sesuai Grade A",
       "weightShrinkagePercent": 1.4,
-      "conditionNotes": "Pengemasan keranjang berventilasi sangat rapi, warna merah merata, sangat layak untuk pasar induk Jakarta.",
-      "createdAt": "2026-12-12T10:30:00.000Z"
+      "conditionNotes": "Keranjang berventilasi rapi, warna merah merata, sangat layak untuk pasar induk Bekasi.",
+      "createdAt": "2026-12-26T06:50:43.450Z"
     },
     {
       "id": "rev-darmawan-1",
@@ -342,122 +588,247 @@
       "collectorName": "UD Pasar Induk Caringin",
       "commodity": "Cabai Merah",
       "claimedGrade": "Grade B",
-      "rating": 3.5,
+      "rating": 3.6,
       "freshnessNote": "Cukup segar, sedikit lembap di lapisan bawah",
-      "gradeComplianceNote": "Grade B sesuai, namun ada campuran ukuran kecil ~12%",
-      "weightShrinkagePercent": 3.2,
-      "conditionNotes": "Pengiriman tepat waktu, namun perlu sortasi ulang untuk memisahkan cabai ukuran kecil sebelum masuk ritel.",
-      "createdAt": "2026-12-11T07:45:00.000Z"
+      "gradeComplianceNote": "Grade B sesuai, ada campuran ukuran kecil ~10%",
+      "weightShrinkagePercent": 3.1,
+      "conditionNotes": "Pengiriman tepat waktu, namun perlu sortasi ulang untuk kelas ritel.",
+      "createdAt": "2026-12-26T05:50:43.450Z"
     },
     {
       "id": "rev-siti-1",
       "transactionId": "tx-hist-siti-1",
       "farmerId": "farmer-siti",
-      "farmerName": "Ibu Siti Aminah (Tani Makmur Brebes)",
-      "collectorId": "collector-semarang",
-      "collectorName": "CV Agro Nusantara Semarang",
+      "farmerName": "Ibu Siti Aminah (Tani Makmur Majalengka)",
+      "collectorId": "collector-cirebon",
+      "collectorName": "CV Agro Jagasatru Cirebon",
       "commodity": "Bawang Merah",
       "claimedGrade": "Grade A",
       "rating": 4.8,
       "freshnessNote": "Umbi kering simpan optimal, kulit mengilap",
       "gradeComplianceNote": "Sesuai Grade A diameter > 2,5 cm",
       "weightShrinkagePercent": 0.9,
-      "conditionNotes": "Kadar air rendah, tidak ada umbi busuk, karung jaring 25 kg tertimbang akurat.",
-      "createdAt": "2026-12-10T11:20:00.000Z"
+      "conditionNotes": "Kadar air rendah, tidak ada umbi busuk, karung jaring tertimbang akurat.",
+      "createdAt": "2026-12-26T07:50:43.450Z"
     },
     {
       "id": "rev-sutrisno-1",
       "transactionId": "tx-seed-jagung-done",
       "farmerId": "farmer-sutrisno",
-      "farmerName": "Pak Sutrisno (Koperasi Tani Grobogan)",
-      "collectorId": "collector-jogja",
-      "collectorName": "Koperasi Pakan Giwangan",
+      "farmerName": "Pak Sutrisno (Koperasi Tani Indramayu)",
+      "collectorId": "collector-gedebage",
+      "collectorName": "Koperasi Pakan Gedebage",
       "commodity": "Jagung",
       "claimedGrade": "Grade A",
       "rating": 4.9,
       "freshnessNote": "Jagung pipil kering kadar air 14%",
-      "gradeComplianceNote": "Sesuai Grade A pakan & konsumsi",
+      "gradeComplianceNote": "Sesuai Grade A",
       "weightShrinkagePercent": 0.6,
-      "conditionNotes": "Biji bersih dari tongkol, kadar air seragam 14%, tidak berjamur, sangat memuaskan.",
-      "createdAt": "2026-12-16T00:55:00.000Z"
+      "conditionNotes": "Biji bersih, kadar air seragam 14%, tidak berjamur.",
+      "createdAt": "2026-12-26T09:15:43.450Z"
     }
   ],
   "auditLogs": [
     {
-      "id": "audit-seed-bawang",
-      "commodity": "Bawang Merah",
+      "id": "audit-seed-cabai",
+      "commodity": "Cabai Merah",
       "triggerType": "manual",
-      "modelUsed": "gemini-4-hydrogen",
-      "elapsedMs": 3820,
+      "modelUsed": "gemini-3.5-flash-lite",
+      "elapsedMs": 2450,
       "fuelConfigSnapshot": {
-        "fuelType": "Dexlite / Biosolar Logistik",
+        "fuelType": "Dexlite",
+        "pertaminaProduct": "Dexlite",
+        "sourceMode": "pertamina_auto",
+        "region": "Jawa Barat",
         "pricePerLiterIdr": 13500,
         "consumptionKmPerLiter": 8.5,
         "vehicleClass": "Truk Ringan / Pikap L300",
-        "updatedAt": "2026-12-16T11:46:43.277Z"
+        "lastSyncedAt": "2026-12-26T10:20:43.300Z",
+        "syncStatusMessage": "Acuan otomatis BUMN Pertamina wilayah Provinsi Jawa Barat.",
+        "updatedAt": "2026-12-26T10:20:43.300Z"
       },
       "toolCalls": [
         {
           "step": 1,
           "toolName": "get_active_offers",
           "arguments": {
-            "commodity_type": "Bawang Merah"
+            "commodity_type": "Cabai Merah"
           },
-          "resultSummary": "Ditemukan 1 penawaran aktif (Ibu Siti Aminah, 2.000 kg Grade A, Rp 26.000/kg).",
-          "durationMs": 14
+          "resultSummary": "Ditemukan 2 stok aktif Jawa Barat (Garut Grade A & Bandung Barat Grade B).",
+          "durationMs": 12
         },
         {
           "step": 2,
           "toolName": "get_active_demands",
           "arguments": {
-            "commodity_type": "Bawang Merah"
+            "commodity_type": "Cabai Merah"
           },
-          "resultSummary": "Ditemukan 2 permintaan aktif: CV Agro Nusantara Semarang (Rp 29.000/kg, Min Grade A) & UD Sumber Hasil Cibitung (Rp 27.800/kg, Min Grade B).",
-          "durationMs": 12
+          "resultSummary": "Ditemukan 2 permintaan aktif (Bandung & Bekasi).",
+          "durationMs": 10
         },
         {
           "step": 3,
           "toolName": "calculate_route_and_fuel",
           "arguments": {
-            "origin_label": "Wanasari, Brebes",
-            "dest_label": "Pasar Johar / Gudang Agro Semarang"
+            "origin_label": "Cikajang, Garut",
+            "dest_label": "Pasar Induk Caringin, Bandung"
           },
-          "resultSummary": "Rute darat truk 168,5 km satu arah (337 km PP), total BBM Rp 535.236, pembagian 50:50 = Rp 267.618 per pihak.",
-          "durationMs": 410
+          "resultSummary": "Rute Jawa Barat 62,4 km (124,8 km PP), BBM Dexlite 50:50 = Rp 99.106 per pihak.",
+          "durationMs": 320
         },
         {
           "step": 4,
           "toolName": "get_farmer_quality_history",
           "arguments": {
-            "farmer_id": "farmer-siti"
+            "farmer_id": "farmer-hendra"
           },
-          "resultSummary": "Rating rata-rata 4,8/5 dari 1 transaksi historis (susut bobot 0,9%, Grade A konsisten).",
-          "durationMs": 9
+          "resultSummary": "Rating rata-rata 4,9/5 dari 2 pengiriman sebelumnya.",
+          "durationMs": 8
         },
         {
           "step": 5,
           "toolName": "generate_rate_cards",
           "arguments": {
-            "offer_id": "offer-bawang-brebes",
-            "demand_id": "demand-bawang-semarang",
-            "volume_kg": 1500,
-            "deal_price_per_kg": 28000
+            "offer_id": "offer-cabai-garut",
+            "demand_id": "demand-cabai-caringin",
+            "volume_kg": 800,
+            "deal_price_per_kg": 34200
           },
-          "resultSummary": "Dual Rate Card diterbitkan. Status transaksi: PENDING_APPROVAL.",
-          "durationMs": 18
+          "resultSummary": "Dual Rate Card diterbitkan. Menunggu persetujuan kedua pihak.",
+          "durationMs": 16
         }
       ],
-      "reasoningTrace": "Evaluasi multi-variabel membandingkan kandidat Semarang vs Cibitung untuk stok Bawang Merah Grade A Brebes. Semarang menawarkan plafon harga lebih tinggi (Rp 29.000/kg) dan lebih dekat dari Brebes (168,5 km vs 234 km ke Cibitung), sehingga biaya BBM 50:50 lebih hemat sekaligus menghasilkan Harga Bersih Petani Rp 41.732.382 (Rp 27.822/kg bersih) dan Landed Cost Pengepul Rp 28.178/kg yang masih di bawah batas maksimal Rp 29.000/kg.",
+      "reasoningTrace": "Pasangan Cikajang, Garut ke Pasar Induk Caringin, Bandung terpilih karena kualitas Grade A (rating 4,9/5), jarak PP pendek 124,8 km, serta potongan BBM Dexlite 50:50 ringan sehingga harga bersih petani mencapai Rp 34.076/kg dan biaya tiba pengepul Rp 34.324/kg.",
       "selectedMatch": {
-        "offerId": "offer-bawang-brebes",
-        "demandId": "demand-bawang-semarang",
-        "transactionId": "tx-seed-bawang-pending",
-        "farmerNetTotalIdr": 41732382,
-        "collectorLandedCostIdr": 42267618
+        "offerId": "offer-cabai-garut",
+        "demandId": "demand-cabai-caringin",
+        "transactionId": "tx-seed-cabai-pending",
+        "farmerNetTotalIdr": 27260894,
+        "collectorLandedCostIdr": 27459106
       },
       "outcome": "matched",
-      "createdAt": "2026-12-16T01:05:00.000Z"
+      "createdAt": "2026-12-26T10:32:43.450Z"
     }
   ],
-  "rejectedPairs": []
+  "rejectedPairs": [],
+  "cashflowEntries": [
+    {
+      "id": "cf-f-1",
+      "ownerId": "farmer-hendra",
+      "ownerRole": "farmer",
+      "ownerName": "Pak Hendra Wijaya (Poktan Cikajang)",
+      "type": "income",
+      "amountIdr": 21000000,
+      "category": "Penjualan Panen",
+      "description": "Penjualan Cabai Merah 600 kg ke UD Pasar Induk Caringin",
+      "commodity": "Cabai Merah",
+      "quantityKg": 600,
+      "source": "transaction",
+      "date": "2026-12-20",
+      "createdAt": "2026-12-26T08:50:43.450Z"
+    },
+    {
+      "id": "cf-f-2",
+      "ownerId": "farmer-hendra",
+      "ownerRole": "farmer",
+      "ownerName": "Pak Hendra Wijaya (Poktan Cikajang)",
+      "type": "expense",
+      "amountIdr": 850000,
+      "category": "Sarana Produksi",
+      "description": "Beli pupuk NPK dan obat jamur lahan Cikajang",
+      "source": "telegram",
+      "date": "2026-12-22",
+      "createdAt": "2026-12-26T09:20:43.450Z"
+    },
+    {
+      "id": "cf-f-3",
+      "ownerId": "farmer-hendra",
+      "ownerRole": "farmer",
+      "ownerName": "Pak Hendra Wijaya (Poktan Cikajang)",
+      "type": "expense",
+      "amountIdr": 600000,
+      "category": "Tenaga Kerja",
+      "description": "Upah petik pagi 4 pekerja harian",
+      "source": "web_chat",
+      "date": "2026-12-24",
+      "createdAt": "2026-12-26T09:50:43.450Z"
+    },
+    {
+      "id": "cf-c-1",
+      "ownerId": "collector-caringin",
+      "ownerRole": "collector",
+      "ownerName": "UD Pasar Induk Caringin",
+      "type": "expense",
+      "amountIdr": 21099106,
+      "category": "Pembelian Komoditas",
+      "description": "Beli Cabai Merah 600 kg dari Pak Hendra (termasuk BBM 50%)",
+      "commodity": "Cabai Merah",
+      "quantityKg": 600,
+      "source": "transaction",
+      "date": "2026-12-20",
+      "createdAt": "2026-12-26T08:50:43.450Z"
+    },
+    {
+      "id": "cf-c-2",
+      "ownerId": "collector-caringin",
+      "ownerRole": "collector",
+      "ownerName": "UD Pasar Induk Caringin",
+      "type": "expense",
+      "amountIdr": 320000,
+      "category": "Kemasan & Gudang",
+      "description": "Beli keranjang plastik berventilasi dan es balok",
+      "source": "telegram",
+      "date": "2026-12-23",
+      "createdAt": "2026-12-26T09:35:43.450Z"
+    },
+    {
+      "id": "cf-c-3",
+      "ownerId": "collector-caringin",
+      "ownerRole": "collector",
+      "ownerName": "UD Pasar Induk Caringin",
+      "type": "expense",
+      "amountIdr": 450000,
+      "category": "BBM & Logistik",
+      "description": "Isi Dexlite armada pengantaran pasar Bandung",
+      "source": "web_chat",
+      "date": "2026-12-25",
+      "createdAt": "2026-12-26T10:10:43.450Z"
+    }
+  ],
+  "chatMessages": [
+    {
+      "id": "chat-f-welcome",
+      "ownerId": "farmer-hendra",
+      "ownerRole": "farmer",
+      "role": "assistant",
+      "content": "Halo Pak Hendra! Saya siap membantu analisis harga jual wajar di Jawa Barat (berdasarkan modal tanam, waktu panen, dan harga pasar) serta mencatat pemasukan/pengeluaran. Contoh: \"Modal cabai saya 24rb/kg, cocok jual berapa?\" atau \"Beli pupuk 150rb\".",
+      "source": "web",
+      "createdAt": "2026-12-26T10:40:43.450Z"
+    },
+    {
+      "id": "chat-c-welcome",
+      "ownerId": "collector-caringin",
+      "ownerRole": "collector",
+      "role": "assistant",
+      "content": "Halo tim UD Pasar Induk Caringin! Saya siap membandingkan harga komoditas Jawa Barat dengan riwayat pembelian Anda, memberi rekomendasi waktu beli per 1 kg, dan merekap pengeluaran bulanan (2026-12). Contoh: \"Bandingkan harga cabai sekarang\" atau \"Bayar solar 200rb\".",
+      "source": "web",
+      "createdAt": "2026-12-26T10:40:43.450Z"
+    }
+  ],
+  "telegramLinks": [
+    {
+      "ownerId": "farmer-hendra",
+      "ownerRole": "farmer",
+      "ownerName": "Pak Hendra Wijaya (Poktan Cikajang)",
+      "linkCode": "TT-PTN-04252E",
+      "linked": false
+    },
+    {
+      "ownerId": "collector-caringin",
+      "ownerRole": "collector",
+      "ownerName": "UD Pasar Induk Caringin",
+      "linkCode": "TT-PNG-90356C",
+      "linked": false
+    }
+  ]
 }
