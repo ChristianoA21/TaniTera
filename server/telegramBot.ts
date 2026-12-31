@@ -1,6 +1,6 @@
-import { dbLock, loadDatabase, saveDatabase } from './store';
-import { toPublicUser } from './auth';
-import { processAssistantMessage } from './chatAssistant';
+import { dbLock, loadDatabase, saveDatabase } from './store.ts';
+import { toPublicUser } from './auth.ts';
+import { processAssistantMessage } from './chatAssistant.ts';
 
 export type TelegramTransportMode = 'simulation' | 'polling' | 'webhook';
 

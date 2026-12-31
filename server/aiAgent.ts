@@ -1,19 +1,19 @@
 import crypto from 'crypto';
 import { GoogleGenAI } from '@google/genai';
-import {
+import type {
   AgentAuditLog,
   AgentToolCallLog,
   CommodityType,
   RouteFuelResult,
   Transaction,
-} from '../src/domain/types';
+} from '../src/domain/types.ts';
 import {
   buildDualRateCards,
   computeNegotiatedDealPricePerKg,
   isGradeCompatible,
-} from '../src/domain/matchmaking';
-import { dbLock, loadDatabase, saveDatabase } from './store';
-import { computeRoadRouteAndFuel } from './routesService';
+} from '../src/domain/matchmaking.ts';
+import { dbLock, loadDatabase, saveDatabase } from './store.ts';
+import { computeRoadRouteAndFuel } from './routesService.ts';
 
 const PRIMARY_MODEL = 'gemini-3.5-flash-lite';
 const FALLBACK_MODEL = 'gemini-4-hydrogen';

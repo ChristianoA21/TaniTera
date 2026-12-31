@@ -2,22 +2,23 @@ import 'dotenv/config';
 import crypto from 'crypto';
 import path from 'path';
 import express from 'express';
-import { createServer as createViteServer } from 'vite';
 import {
+  COMMODITIES,
+  PERTAMINA_WEST_JAVA_PRICES,
+} from './src/domain/types.ts';
+import type {
   AppDatabaseState,
   AuthUser,
   CollectorDemand,
   CommodityType,
-  COMMODITIES,
   DeliverySchedule,
   FarmerOffer,
-  PERTAMINA_WEST_JAVA_PRICES,
   PertaminaProduct,
   PublicDatabaseState,
   QualityGrade,
   QualityReview,
   TransactionStatus,
-} from './src/domain/types';
+} from './src/domain/types.ts';
 import {
   canCollectorCreateDemand,
   computeAtomicStockDeduction,
@@ -26,40 +27,40 @@ import {
   validateFarmerOfferInput,
   validateQualityReviewInput,
   validateStateTransition,
-} from './src/domain/matchmaking';
+} from './src/domain/matchmaking.ts';
 import {
   buildCollectorPriceComparisons,
   computeAdminAnalytics,
   computeCommodityMarketSummaries,
   summarizeMonthlyCashflow,
-} from './src/domain/finance';
+} from './src/domain/finance.ts';
 import {
   createSeedDatabaseState,
   dbLock,
   generateTelegramLinkCode,
   loadDatabase,
   saveDatabase,
-} from './server/store';
-import { runAiMatchmakingAgent } from './server/aiAgent';
-import { computeRoadRouteAndFuel } from './server/routesService';
+} from './server/store.ts';
+import { runAiMatchmakingAgent } from './server/aiAgent.ts';
+import { computeRoadRouteAndFuel } from './server/routesService.ts';
 import {
-  AuthenticatedRequest,
   createAuthMiddleware,
   createSessionToken,
   requireRole,
   toPublicUser,
   verifyPassword,
-} from './server/auth';
-import { processAssistantMessage } from './server/chatAssistant';
+} from './server/auth.ts';
+import type { AuthenticatedRequest } from './server/auth.ts';
+import { processAssistantMessage } from './server/chatAssistant.ts';
 import {
   getTelegramTransportStatus,
   handleTelegramUpdate,
   initializeTelegramTransport,
   setupTelegramWebhook,
   startTelegramPolling,
-} from './server/telegramBot';
+} from './server/telegramBot.ts';
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 function slugifyId(prefix: string, name: string): string {
   const clean = name
@@ -1154,6 +1155,7 @@ async function startServer() {
   );
 
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',

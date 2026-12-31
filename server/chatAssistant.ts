@@ -1,19 +1,19 @@
 import crypto from 'crypto';
 import { GoogleGenAI } from '@google/genai';
-import {
+import { COMMODITIES } from '../src/domain/types.ts';
+import type {
   AuthUser,
   CashflowEntry,
   ChatMessage,
   CommodityType,
-  COMMODITIES,
-} from '../src/domain/types';
+} from '../src/domain/types.ts';
 import {
   buildCollectorPriceComparisons,
   computeCommodityMarketSummaries,
   parseCashflowFromText,
   summarizeMonthlyCashflow,
-} from '../src/domain/finance';
-import { dbLock, loadDatabase, saveDatabase } from './store';
+} from '../src/domain/finance.ts';
+import { dbLock, loadDatabase, saveDatabase } from './store.ts';
 
 const PRIMARY_MODEL = 'gemini-3.5-flash-lite';
 const FALLBACK_MODEL = 'gemini-4-hydrogen';

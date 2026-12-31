@@ -1,14 +1,14 @@
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
-import {
+import { PERTAMINA_WEST_JAVA_PRICES } from '../src/domain/types.ts';
+import type {
   AppDatabaseState,
   FuelConfig,
-  PERTAMINA_WEST_JAVA_PRICES,
   StoredUser,
-} from '../src/domain/types';
-import { buildDualRateCards, calculateFuelSplit } from '../src/domain/matchmaking';
-import { hashPassword } from './auth';
+} from '../src/domain/types.ts';
+import { buildDualRateCards, calculateFuelSplit } from '../src/domain/matchmaking.ts';
+import { hashPassword } from './auth.ts';
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'agri_db.json');

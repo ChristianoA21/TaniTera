@@ -1,14 +1,16 @@
 import {
+  COMMODITIES,
+  WEST_JAVA_BOUNDS,
+} from './types.ts';
+import type {
   AdminAnalyticsSummary,
   CashflowEntry,
   CollectorDemand,
   CommodityMarketSummary,
   CommodityType,
-  COMMODITIES,
   FarmerOffer,
   Transaction,
-  WEST_JAVA_BOUNDS,
-} from './types';
+} from './types.ts';
 
 export function isWithinWestJava(lat: number, lng: number): boolean {
   if (!Number.isFinite(lat) || !Number.isFinite(lng)) return false;

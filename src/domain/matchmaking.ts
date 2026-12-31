@@ -1,21 +1,23 @@
 import {
+  COMMODITIES,
+  QUALITY_GRADES,
+} from './types.ts';
+import type {
   CollectorDemand,
   CollectorRateCard,
   CommodityType,
-  COMMODITIES,
   Coordinates,
   FarmerOffer,
   FarmerRateCard,
   FuelConfig,
   KpiMetrics,
-  QUALITY_GRADES,
   QualityGrade,
   QualityReview,
   RouteFuelResult,
   Transaction,
   TransactionStatus,
-} from './types';
-import { isWithinWestJava } from './finance';
+} from './types.ts';
+import { isWithinWestJava } from './finance.ts';
 
 export const GRADE_RANK: Record<QualityGrade, number> = {
   'Grade A': 3,

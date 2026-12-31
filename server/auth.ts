@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import type { Request, Response, NextFunction } from 'express';
-import { AuthUser, StoredUser, UserRole } from '../src/domain/types';
+import type { AuthUser, StoredUser, UserRole } from '../src/domain/types.ts';
 
 // In-memory random fallback when SESSION_SECRET is unset (never written to disk/.env)
 const SESSION_SECRET = process.env.SESSION_SECRET?.trim() || crypto.randomBytes(32).toString('hex');

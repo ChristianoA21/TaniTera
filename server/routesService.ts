@@ -1,5 +1,5 @@
-import { Coordinates, FuelConfig, RouteFuelResult } from '../src/domain/types';
-import { calculateFuelSplit, estimateRoadDistanceFallbackKm } from '../src/domain/matchmaking';
+import type { Coordinates, FuelConfig, RouteFuelResult } from '../src/domain/types.ts';
+import { calculateFuelSplit, estimateRoadDistanceFallbackKm } from '../src/domain/matchmaking.ts';
 
 interface CachedRoute {
   oneWayDistanceKm: number;
