@@ -59,6 +59,11 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
     <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center px-4 py-10">
       <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-1.5">
+          <img
+            src="/assets/aistudio/Tanitera_Logo_f06c45ca.png"
+            alt="Logo TaniTera"
+            className="w-24 h-24 mx-auto object-contain mix-blend-multiply"
+          />
           <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">TaniTera</h1>
           <p className="text-sm text-slate-500">
             Platform distribusi hasil tani &amp; asisten keuangan — Provinsi Jawa Barat

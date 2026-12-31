@@ -328,9 +328,14 @@ export default function App() {
           <button
             type="button"
             onClick={() => setActiveTab(user.role === 'admin' ? 'admin' : 'overview')}
-            className="text-lg font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 text-lg font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
           >
-            TaniTera
+            <img
+              src="/assets/aistudio/Tanitera_Logo_f06c45ca.png"
+              alt="Logo TaniTera"
+              className="w-10 h-10 object-contain shrink-0"
+            />
+            <span>TaniTera</span>
           </button>
 
           <nav className="hidden md:flex items-center gap-5 text-sm" aria-label="Navigasi utama">
